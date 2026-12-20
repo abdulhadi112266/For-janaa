@@ -1,0 +1,42 @@
+import { useEffect, useState } from 'react'
+import { useValley } from '../store'
+
+// PAGE 1: words flash by, a fraction of a second each, then the garden (page 2) opens.
+// Edit the words here. The last one stays on screen.
+const FLASHES = ['hey', 'you', 'yes, you', 'I made', 'something', 'tiny', 'for', 'someone', 'very', 'special', 'Jana']
+const STEP = 380 // ms per flash
+const HOLD = 1100 // ms the last word stays before the button appears
+
+export default function Opening() {
+  const set = useValley((s) => s.set)
+  const [gone, setGone] = useState(() => useValley.getState().entered)
+  const [i, setI] = useState(0)
+  const [ready, setReady] = useState(false)
+  const [leaving, setLeaving] = useState(false)
+  const last = FLASHES.length - 1
+
+  useEffect(() => {
+    if (gone) return
+    const t = setTimeout(() => (i < last ? setI(i + 1) : setReady(true)), i < last ? STEP : HOLD)
+    return () => clearTimeout(t)
+  }, [i, gone, last])
+
+  if (gone) return null
+  const enter = () => {
+    if (leaving) return
+    setLeaving(true)
+    set({ entered: true })
+    setTimeout(() => setGone(true), 1500)
+  }
+
+  return (
+    <div className={`opening ${leaving ? 'out' : ''}`}>
+      <div className="opening-stage">
+        <span key={i} className={`flash ${i === last ? 'final' : ''}`}>{FLASHES[i]}</span>
+      </div>
+      <button className={`opening-btn ${ready ? 'on' : ''}`} onClick={enter} disabled={!ready}>
+        Enter her garden
+      </button>
+    </div>
+  )
+}
