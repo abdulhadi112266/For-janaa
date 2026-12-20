@@ -1,0 +1,52 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put every file in its folder
+        run: |
+          mv_to() { d="$1"; shift; mkdir -p "$d"; for f in "$@"; do [ -f "$f" ] && mv "$f" "$d/"; done; true; }
+          [ -f "atlas (1).webp" ] && mv "atlas (1).webp" atlas.webp || true
+          mv_to src main.jsx App.jsx World.jsx store.js styles.css garden-atlas.json
+          mv_to src/ui Opening.jsx Overlay.jsx
+          mv_to src/audio ambience.js
+          mv_to src/camera CameraDirector.jsx
+          mv_to src/creatures Bees.jsx Butterflies.jsx Rabbits.jsx
+          mv_to src/flowers Flowers.jsx geometry.js layout.js
+          mv_to src/garden PhotoFlowers.jsx
+          mv_to src/night CodeEditor.jsx DayNightFlowers.jsx Fireflies.jsx FireflyHearts.jsx NightFlowers.jsx NightGrade.jsx RealGrass.jsx Reel.jsx daynight-atlas.json night-atlas.json tod.js
+          mv_to src/shaders wind.js
+          mv_to src/world Atmosphere.jsx Landscape.jsx Vegetation.jsx terrain.js
+          mv_to public/garden atlas.webp
+          mv_to public/night daynight-atlas.png night-atlas.png
+          ls -R src public
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
