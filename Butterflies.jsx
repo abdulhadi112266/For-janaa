@@ -189,5 +189,5 @@ function Butterfly({ seed, home }) {
 }
 
 export default function Butterflies({ count = 22 }) {
-  return Array.from({ length: count }, (_, i) => <Butterfly key={i} seed={i + 1} home={(i + 0.5) / count} />)
+  return Array.from({ length: count }, (_, i) => <Butterfly key={i} seed={i + 1} home={0.12 + ((i + 0.5) / count) * 0.42} />)
 }
