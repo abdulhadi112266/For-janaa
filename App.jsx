@@ -11,7 +11,7 @@ import Opening from './ui/Opening'
 // Automatic phone profile: avoid desktop-level rendering on touch devices.
 const requestedQuality = new URLSearchParams(window.location.search).get('q')
 const isPhone = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches
-const quality = requestedQuality || (isPhone ? 'medium' : 'medium')
+const quality = requestedQuality || 'high'
 
 export default function App() {
   return (
@@ -20,8 +20,8 @@ export default function App() {
       <Canvas
         frameloop={REEL ? 'never' : 'always'}
         shadows={quality !== 'low'}
-        dpr={quality === 'low' ? 1 : isPhone ? [1, 1.2] : [1, 1.5]}
-        gl={{ preserveDrawingBuffer: REEL, antialias: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
+        dpr={quality === 'low' ? 1 : isPhone ? [1, 1.25] : [1, 1.5]}
+        gl={{ preserveDrawingBuffer: REEL, antialias: true, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
         camera={{ fov: CODE ? 48 : 55, near: 0.05, far: 2000, position: [26, 46, 118] }}
       >
         <Suspense fallback={null}>
