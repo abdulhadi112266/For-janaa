@@ -9,6 +9,21 @@ import { SPECIES } from '../flowers/geometry'
 
 const damp = THREE.MathUtils.damp
 
+// Small private notes revealed when Jana discovers each flower.
+const FLOWER_NOTES = {
+  poppy: 'A little reminder that even the smallest moments can stay with us.',
+  rose: 'Some things become more beautiful because they are cared for.',
+  lavender: 'For the calm you bring, even from far away.',
+  daisy: 'A tiny reason to let the day feel lighter.',
+  cosmos: 'A little colour for every day that feels too ordinary.',
+  cornflower: 'A reminder that the world is full of lovely little details.',
+  tulip: 'Every new day brings another reason to smile.',
+  marigold: 'A small pocket of sunshine, saved just for you.',
+  sunflower: 'Keep turning toward the light. I am always cheering you on.',
+  iris: 'For all the beautiful things you notice that others might miss.',
+  meadow: 'A whole field of tiny reasons to smile.',
+}
+
 /**
  * Cinematic camera:
  *  - intro: a wide view over the garden glides down to flower-head height
@@ -84,29 +99,44 @@ export default function CameraDirector() {
       return null
     }
     const onDown = (e) => {
-      s.drag = { x: e.clientX, y: e.clientY, yaw: s.yawT, pitch: s.pitchT }
+      s.drag = { x: e.clientX, y: e.clientY, yaw: s.yawT, pitch: s.pitchT, p: s.pT }
       s.moved = 0
       el.setPointerCapture?.(e.pointerId)
     }
+    // Hover raycasts are useful with a mouse, but waste CPU on touchscreens.
+    // Keep touch taps working (the pointer-up handler still raycasts the selected flower).
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches
+    let lastHoverRaycast = 0
     const onMove = (e) => {
       if (s.drag) {
         const dx = e.clientX - s.drag.x, dy = e.clientY - s.drag.y
         s.moved = Math.max(s.moved, Math.hypot(dx, dy))
-        s.yawT = s.drag.yaw - dx * 0.004
-        s.pitchT = THREE.MathUtils.clamp(s.drag.pitch - dy * 0.003, -0.5, 0.45)
+        if (coarsePointer) {
+          // On phones, a vertical one-finger swipe walks the path; horizontal movement looks around.
+          s.pT = THREE.MathUtils.clamp(s.drag.p - dy * 0.0015, 0, 1)
+          s.yawT = s.drag.yaw - dx * 0.003
+        } else {
+          s.yawT = s.drag.yaw - dx * 0.004
+          s.pitchT = THREE.MathUtils.clamp(s.drag.pitch - dy * 0.003, -0.5, 0.45)
+        }
         s.lastInput = live.time
         el.style.cursor = 'grabbing'
         return
       }
+      if (coarsePointer) return
+      const now = performance.now()
+      if (now - lastHoverRaycast < 33) return
+      lastHoverRaycast = now
       const rr = el.getBoundingClientRect()
       s.cx = ((e.clientX - rr.left) / rr.width) * 2 - 1
       s.cy = -(((e.clientY - rr.top) / rr.height) * 2 - 1)
-      const hit = groundHit(pointerToRay(e))
+      const ray = pointerToRay(e)
+      const hit = groundHit(ray)
       if (hit) {
         windUniforms.uPointer.value.copy(hit)
         s.pointerT = live.time
       }
-      el.style.cursor = nearestFlower(pointerToRay(e)) ? 'pointer' : 'grab'
+      el.style.cursor = nearestFlower(ray) ? 'pointer' : 'grab'
     }
     const onUp = (e) => {
       const wasClick = s.drag && s.moved < 6
@@ -116,7 +146,9 @@ export default function CameraDirector() {
       const h = nearestFlower(pointerToRay(e))
       if (h) {
         const sp = SPECIES[h.type]
-        useValley.getState().set({ focus: { name: sp.name, latin: sp.latin, position: { x: h.x, y: h.y, z: h.z }, id: Math.random() } })
+        windUniforms.uPointer.value.set(h.x, h.y, h.z)
+        s.pointerT = live.time
+        useValley.getState().set({ focus: { name: sp.name, latin: sp.latin, note: FLOWER_NOTES[h.type] || 'A little flower, with a little thought just for you.', position: { x: h.x, y: h.y, z: h.z }, id: Math.random() } })
       } else leaveFocus()
     }
     const onKey = (e) => {
