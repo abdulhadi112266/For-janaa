@@ -25,8 +25,11 @@ export default function Opening() {
   const enter = () => {
     if (leaving) return
     setLeaving(true)
-    set({ entered: true })
-    setTimeout(() => setGone(true), 1500)
+    // The opening button starts the complete cinematic, not free exploration.
+    // ReelDriver hands the camera to walkaround mode when the 20-second reveal ends.
+    window.setTimeout(() => {
+      window.location.replace(`${window.location.pathname}?reel`)
+    }, 650)
   }
 
   return (
