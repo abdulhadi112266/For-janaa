@@ -16,7 +16,8 @@ const KINDS = [
 
 /** real-looking flowers by day; as the sun goes down each one turns into its glowing night twin */
 // Scatter the day/night flowers along the walking path; no separate bouquet set pieces.
-export default function DayNightFlowers({ count = 950, from = 0.165, to = 0.305 }) {
+export default function DayNightFlowers({ quality = 'high', from = 0.165, to = 0.305 }) {
+  const count = quality === 'low' ? 480 : quality === 'medium' ? 700 : 950
   const tex = useLoader(THREE.TextureLoader, import.meta.env.BASE_URL + 'night/daynight-atlas.png')
   const mesh = useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace
