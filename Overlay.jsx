@@ -39,6 +39,7 @@ export default function Overlay() {
           <>
             <strong>{focus.name}</strong>
             <em>{focus.latin}</em>
+            <p className="flower-note">{focus.note}</p>
             <button className="pill" onClick={() => set({ focus: null })}>Return to the path</button>
           </>
         )}
