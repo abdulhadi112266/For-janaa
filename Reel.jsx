@@ -98,12 +98,34 @@ export function ReelDriver() {
     window.reelReady = true
     // in the browser the reel plays by itself and loops; ?render hands the clock to the exporter (render.py)
     let raf = 0
+    let finishTimer = 0
+    let finishing = false
     if (!new URLSearchParams(window.location.search).has('render')) {
       const start = performance.now()
-      const loop = () => { window.setTime(((performance.now() - start) / 1000) % DUR); raf = requestAnimationFrame(loop) }
+      const loop = () => {
+        const elapsed = (performance.now() - start) / 1000
+        if (elapsed >= DUR) {
+          window.setTime(DUR)
+          if (!finishing) {
+            finishing = true
+            // Hold the completed firefly message briefly, then hand off to the
+            // same path position in the interactive garden (no second intro).
+            finishTimer = window.setTimeout(() => {
+              window.location.replace(`${window.location.pathname}?p=0.282`)
+            }, 1200)
+          }
+          return
+        }
+        window.setTime(elapsed)
+        raf = requestAnimationFrame(loop)
+      }
       raf = requestAnimationFrame(loop)
     }
-    return () => { cancelAnimationFrame(raf); delete window.setTime }
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(finishTimer)
+      delete window.setTime
+    }
   }, [advance, scene, camera])
   return null
 }
