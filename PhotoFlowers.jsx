@@ -19,7 +19,12 @@ import { SUN, FOG } from '../world/Landscape'
 import { setHeads } from '../store'
 
 const SPR = Object.fromEntries(atlas.sprites.map((s) => [s.name, s]))
-const rectOf = (s) => [s.x / atlas.width, 1 - (s.y + s.h) / atlas.height, s.w / atlas.width, s.h / atlas.height]
+// Inset packed atlas cells to stop linear filtering from sampling the neighbouring
+// transparent padding and creating pale corner/edge fringes around each flower.
+const rectOf = (s) => {
+  const pad = 1.25
+  return [(s.x + pad) / atlas.width, 1 - (s.y + s.h - pad) / atlas.height, (s.w - pad * 2) / atlas.width, (s.h - pad * 2) / atlas.height]
+}
 
 // what each species is made of (all names are atlas sprites)
 const POPPY = {
@@ -165,9 +170,10 @@ const cardFrag = /* glsl */ `
     vec4 t = texture2D(uMap, vUv);
     // Smooth the atlas cut-out edge so phone screens do not show jagged,
     // sticker-like pixels around petals and leaves.
-    float edge = max(fwidth(t.a) * 1.35, 0.025);
-    float a = smoothstep(0.16 - edge, 0.16 + edge, t.a);
-    if (a < 0.015) discard;
+    float edge = max(fwidth(t.a) * 1.15, 0.02);
+    // Reject the pale semi-transparent atlas fringe before smoothing the real petal edge.
+    float a = smoothstep(0.28 - edge, 0.28 + edge, t.a);
+    if (a < 0.02) discard;
     vec3 c = t.rgb * uLight * vShade;
     c += t.rgb * uGlow * vBack;  // light shining through petals and leaves toward the sun
     gl_FragColor = vec4(mix(c, uFog, vFog), a);
