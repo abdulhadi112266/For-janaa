@@ -80,7 +80,10 @@ const FX_PARAM = new URLSearchParams(window.location.search).get('fx')
 const FX = FX_PARAM === '1' || (FX_PARAM !== '0' && !window.matchMedia('(max-width: 760px), (pointer: coarse)').matches)
 
 export default function World({ quality = 'high' }) {
-  // On phones, keep the high-detail flower atlas while capping the heaviest distant instancing.\n  const q = quality === 'high' && window.matchMedia('(pointer: coarse), (max-width: 760px)').matches\n    ? { ...QUALITY.high, grass: 90000, sprites: 210000, leaves: 140000, shadows: 1024, dof: false }\n    : (QUALITY[quality] || QUALITY.high)
+  // On phones, keep the high-detail flower atlas while capping the heaviest distant instancing.
+  const q = quality === 'high' && window.matchMedia('(pointer: coarse), (max-width: 760px)').matches
+    ? { ...QUALITY.high, grass: 90000, sprites: 210000, leaves: 140000, shadows: 1024, dof: false }
+    : (QUALITY[quality] || QUALITY.high)
   return (
     <>
       <Clock />
