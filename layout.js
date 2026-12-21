@@ -4,9 +4,6 @@ import { SPECIES, SPECIES_KEYS } from './geometry'
 import { rng, fbm, noise2, heightAt, distToPath, PATH, DETAIL_BAND, NEAR } from '../world/terrain'
 import * as THREE from 'three'
 
-// poppies and cosmos now come from the photo asset library (garden/PhotoFlowers.jsx)
-const PHOTO_SPECIES = new Set(['poppy', 'cosmos'])
-
 export function layoutFlowers(density = 1) {
   const R = rng(7)
   const out = Object.fromEntries(SPECIES_KEYS.map((k) => [k, []]))
@@ -25,7 +22,6 @@ export function layoutFlowers(density = 1) {
       if (R() > dens) continue
       let best = 'meadow', bw = -1
       SPECIES_KEYS.forEach((k, i) => {
-        if (PHOTO_SPECIES.has(k)) return
         const n = noise2(px * 0.13 + offs[i][0], pz * 0.13 + offs[i][1])
         const w = SPECIES[k].weight * Math.pow(n, 3) * (0.7 + R() * 0.6)
         if (w > bw) { bw = w; best = k }
