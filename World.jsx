@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { Terrain, Grass, SpriteFlowers, LeafSprites, SpriteScale, Sky, Clouds, SUN, FOG } from './world/Landscape'
 import { Pollen, DriftingPetals, LightRays } from './world/Atmosphere'
 import Flowers from './flowers/Flowers'
+import PhotoFlowers from './garden/PhotoFlowers'
 import Butterflies from './creatures/Butterflies'
 import Rabbits from './creatures/Rabbits'
 import CameraDirector from './camera/CameraDirector'
@@ -22,9 +23,9 @@ import * as THREE from 'three'
 
 const QUALITY = {
   // Keep the full garden, but cap GPU-heavy instances on phones.
-  low: { flowers: 0.32, grass: 16000, sprites: 42000, leaves: 22000, butterflies: 6, shadows: 512, dof: false },
-  medium: { flowers: 0.65, grass: 65000, sprites: 150000, leaves: 85000, butterflies: 12, shadows: 1024, dof: false },
-  high: { flowers: 1, grass: 140000, sprites: 380000, leaves: 240000, butterflies: 24, shadows: 2048, dof: true },
+  low: { flowers: 0.32, grass: 16000, sprites: 42000, leaves: 22000, butterflies: 16, shadows: 512, dof: false },
+  medium: { flowers: 0.65, grass: 65000, sprites: 150000, leaves: 85000, butterflies: 28, shadows: 1024, dof: false },
+  high: { flowers: 1, grass: 140000, sprites: 380000, leaves: 240000, butterflies: 36, shadows: 2048, dof: true },
 }
 
 function Clock() {
@@ -94,11 +95,11 @@ export default function World({ quality = 'high' }) {
       <Grass count={REEL ? Math.round(q.grass * 0.5) : q.grass} />
       {REEL && !location.search.includes('nog') && <RealGrass blades={quality === 'low' ? 18000 : quality === 'medium' ? 70000 : 200000} />}
       <LeafSprites count={q.leaves} />
-      <SpriteFlowers count={Math.round(q.sprites * 0.32)} />
-      {/* hand-built 3D species are now a supporting cast; the photo library leads */}
-      {/* Real, curved 3D flowers are the main flower system in both the cinematic and free-roam garden. */}
-      <Flowers density={q.flowers * (quality === 'low' ? 0.9 : 1.15)} />
-      {!REEL && <Rabbits />}
+      <SpriteFlowers count={Math.round(q.sprites * 0.72)} />
+      {/* The photo atlas gives the close garden its natural flower detail; 3D blooms add depth. */}
+      {!REEL && <Flowers density={q.flowers * 0.5} />}
+      <PhotoFlowers quality={quality} />
+      <Rabbits count={quality === 'low' ? 10 : quality === 'medium' ? 14 : 18} />
       {!location.search.includes('nob') && <Butterflies count={q.butterflies} />}
       {quality !== 'low' && <><Pollen /><DriftingPetals /><LightRays /></>}
       {REEL ? <><ReelDriver /><ReelCamera /></> : <CameraDirector />}
