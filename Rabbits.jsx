@@ -22,7 +22,7 @@ function Rabbit({ seed, t0 }) {
   const ref = (k) => (o) => (r.current[k] = o)
   const st = useMemo(() => {
     const p = PATH.getPointAt(t0), tan = PATH.getTangentAt(t0)
-    const side = (seed % 2 ? 1 : -1) * (1.2 + R() * 3.2)
+    const side = (seed % 2 ? 1 : -1) * (0.85 + R() * 1.6)
     const x = p.x - tan.z * side, z = p.z + tan.x * side
     return {
       x, z, yaw: R() * Math.PI * 2, state: 'sit', timer: 1 + R() * 3, hops: 0, hopT: 0,
@@ -215,6 +215,8 @@ function Rabbit({ seed, t0 }) {
   )
 }
 
-export default function Rabbits({ count = 9 }) {
-  return Array.from({ length: count }, (_, i) => <Rabbit key={i} seed={i + 1} t0={0.04 + (i / count) * 0.9} />)
+export default function Rabbits({ count = 14 }) {
+  // Keep rabbits close to the opening/cinematic route so they are actually seen,
+  // while spreading them along the first stretch of the walkaround garden.
+  return Array.from({ length: count }, (_, i) => <Rabbit key={i} seed={i + 1} t0={0.12 + ((i + 0.5) / count) * 0.42} />)
 }
