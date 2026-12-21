@@ -15,6 +15,7 @@ import { NightGrade } from './night/NightGrade'
 import Fireflies from './night/Fireflies'
 import NightFlowers from './night/NightFlowers'
 import FireflyHearts from './night/FireflyHearts'
+import NightReveal from './night/NightReveal'
 import DayNightFlowers from './night/DayNightFlowers'
 import RealGrass from './night/RealGrass'
 import { ReelDriver, ReelCamera, updateOverlay } from './night/Reel'
@@ -106,6 +107,7 @@ export default function World({ quality = 'high' }) {
       <NightFlowers count={quality === 'low' ? 260 : quality === 'medium' ? 380 : 520} />
       <Fireflies count={quality === 'low' ? 260 : quality === 'medium' ? 700 : 1400} />
       {REEL && <FireflyHearts />}
+      {!REEL && <NightReveal />}
       {FX && <EffectComposer multisampling={4}>
         {q.dof ? <DepthOfField worldFocusDistance={4.5} worldFocusRange={9} bokehScale={2.2} /> : <></>}
         <NightGrade />
