@@ -9,7 +9,7 @@ import Butterflies from './creatures/Butterflies'
 import Rabbits from './creatures/Rabbits'
 import CameraDirector from './camera/CameraDirector'
 import { windUniforms } from './shaders/wind'
-import { live } from './store'
+import { live, useValley } from './store'
 import { REEL, reel, tod } from './night/tod'
 import { NightGrade } from './night/NightGrade'
 import Fireflies from './night/Fireflies'
@@ -33,6 +33,21 @@ function Clock() {
     windUniforms.uTime.value = live.time
     if (REEL) updateOverlay(reel.t)
   }, -10)
+  return null
+}
+
+// Manual day/night transition for the exploration garden. The same uniforms drive
+// the sky, moonlit flower atlas, fireflies and colour grade, so the change stays in sync.
+function TimeOfDay() {
+  const night = useValley((s) => s.night)
+  useFrame((_, dtRaw) => {
+    if (REEL) return // the cinematic timeline owns the clock while the reel is playing
+    const dt = Math.min(dtRaw, 0.05)
+    tod.uNight.value = THREE.MathUtils.damp(tod.uNight.value, night ? 1 : 0, 0.9, dt)
+    const n = tod.uNight.value
+    tod.uDusk.value = Math.sin(n * Math.PI) * 0.72
+    tod.uBloomT.value = Math.max(0, (n - 0.16) * 18)
+  }, -9)
   return null
 }
 
@@ -68,6 +83,7 @@ export default function World({ quality = 'high' }) {
   return (
     <>
       <Clock />
+      <TimeOfDay />
       <SpriteScale />
       <fog attach="fog" args={[FOG.color, FOG.near, FOG.far]} />
       <hemisphereLight args={['#ffd9b4', '#4f6a2a', 1.05]} />
@@ -86,7 +102,7 @@ export default function World({ quality = 'high' }) {
       {!location.search.includes('nob') && <Butterflies count={q.butterflies} />}
       {quality !== 'low' && <><Pollen /><DriftingPetals /><LightRays /></>}
       {REEL ? <><ReelDriver /><ReelCamera /></> : <CameraDirector />}
-      {REEL && <DayNightFlowers />}
+      <DayNightFlowers />
       <NightFlowers />
       <Fireflies count={quality === 'low' ? 260 : quality === 'medium' ? 700 : 1400} />
       {REEL && <FireflyHearts />}
