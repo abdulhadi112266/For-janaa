@@ -88,6 +88,10 @@ export default function CameraDirector() {
       s.moved = 0
       el.setPointerCapture?.(e.pointerId)
     }
+    // Hover raycasts are useful with a mouse, but waste CPU on touchscreens.
+    // Keep touch taps working (the pointer-up handler still raycasts the selected flower).
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches
+    let lastHoverRaycast = 0
     const onMove = (e) => {
       if (s.drag) {
         const dx = e.clientX - s.drag.x, dy = e.clientY - s.drag.y
@@ -98,15 +102,20 @@ export default function CameraDirector() {
         el.style.cursor = 'grabbing'
         return
       }
+      if (coarsePointer) return
+      const now = performance.now()
+      if (now - lastHoverRaycast < 33) return
+      lastHoverRaycast = now
       const rr = el.getBoundingClientRect()
       s.cx = ((e.clientX - rr.left) / rr.width) * 2 - 1
       s.cy = -(((e.clientY - rr.top) / rr.height) * 2 - 1)
-      const hit = groundHit(pointerToRay(e))
+      const ray = pointerToRay(e)
+      const hit = groundHit(ray)
       if (hit) {
         windUniforms.uPointer.value.copy(hit)
         s.pointerT = live.time
       }
-      el.style.cursor = nearestFlower(pointerToRay(e)) ? 'pointer' : 'grab'
+      el.style.cursor = nearestFlower(ray) ? 'pointer' : 'grab'
     }
     const onUp = (e) => {
       const wasClick = s.drag && s.moved < 6
