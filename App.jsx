@@ -8,8 +8,10 @@ import { CodeEditor } from './night/CodeEditor'
 import { ReelOverlay } from './night/Reel'
 import Opening from './ui/Opening'
 
-// ?q=low | medium | high (default high). Lower it on laptops with integrated graphics.
-const quality = new URLSearchParams(window.location.search).get('q') || 'high'
+// Automatic phone profile: avoid desktop-level rendering on touch devices.
+const requestedQuality = new URLSearchParams(window.location.search).get('q')
+const isPhone = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches
+const quality = requestedQuality || (isPhone ? 'low' : 'medium')
 
 export default function App() {
   return (
@@ -17,8 +19,8 @@ export default function App() {
       <div style={CODE ? { position: 'fixed', left: 0, top: 0, width: '100%', height: SCENE_H } : { position: 'fixed', inset: 0 }}>
       <Canvas
         frameloop={REEL ? 'never' : 'always'}
-        shadows
-        dpr={[1, quality === 'low' ? 1.25 : 1.75]}
+        shadows={quality !== 'low'}
+        dpr={quality === 'low' ? 1 : [1, 1.5]}
         gl={{ preserveDrawingBuffer: REEL, antialias: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
         camera={{ fov: CODE ? 48 : 55, near: 0.05, far: 2000, position: [26, 46, 118] }}
       >
