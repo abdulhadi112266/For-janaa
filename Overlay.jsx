@@ -10,7 +10,7 @@ const Icon = {
 }
 
 export default function Overlay() {
-  const { started, scrolled, focus, sound, night, set } = useValley()
+  const { started, scrolled, focus, sound, night, nightSequence, set } = useValley()
   const toggleSound = () => { setAmbience(!sound); set({ sound: !sound }) }
   const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())
 
@@ -22,7 +22,7 @@ export default function Overlay() {
           <button className="pill" onClick={toggleSound} aria-pressed={sound} title="Nature sounds">
             {sound ? Icon.soundOn : Icon.soundOff}<span>{sound ? 'Sound on' : 'Sound off'}</span>
           </button>
-          <button className="pill icon" onClick={() => set({ night: !night })} aria-label={night ? 'Switch to daytime' : 'Switch to nighttime'} aria-pressed={night} title={night ? 'Daytime' : 'Nighttime'}>{night ? Icon.night : Icon.day}</button>
+          <button className="pill icon" onClick={() => night || nightSequence ? set({ night: false, nightSequence: false }) : set({ nightSequence: true, night: false })} aria-label={night || nightSequence ? 'Switch to daytime' : 'Reveal the firefly night'} aria-pressed={night || nightSequence} title={night || nightSequence ? 'Daytime' : 'Firefly night reveal'}>{night || nightSequence ? Icon.night : Icon.day}</button>
           <button className="pill icon" onClick={toggleFull} aria-label="Fullscreen" title="Fullscreen">{Icon.full}</button>
         </nav>
       </header>
