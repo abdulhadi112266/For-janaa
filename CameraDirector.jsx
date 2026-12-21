@@ -9,6 +9,21 @@ import { SPECIES } from '../flowers/geometry'
 
 const damp = THREE.MathUtils.damp
 
+// Small private notes revealed when Jana discovers each flower.
+const FLOWER_NOTES = {
+  poppy: 'A little reminder that even the smallest moments can stay with us.',
+  rose: 'Some things become more beautiful because they are cared for.',
+  lavender: 'For the calm you bring, even from far away.',
+  daisy: 'A tiny reason to let the day feel lighter.',
+  cosmos: 'A little colour for every day that feels too ordinary.',
+  cornflower: 'A reminder that the world is full of lovely little details.',
+  tulip: 'Every new day brings another reason to smile.',
+  marigold: 'A small pocket of sunshine, saved just for you.',
+  sunflower: 'Keep turning toward the light. I am always cheering you on.',
+  iris: 'For all the beautiful things you notice that others might miss.',
+  meadow: 'A whole field of tiny reasons to smile.',
+}
+
 /**
  * Cinematic camera:
  *  - intro: a wide view over the garden glides down to flower-head height
@@ -125,7 +140,7 @@ export default function CameraDirector() {
       const h = nearestFlower(pointerToRay(e))
       if (h) {
         const sp = SPECIES[h.type]
-        useValley.getState().set({ focus: { name: sp.name, latin: sp.latin, position: { x: h.x, y: h.y, z: h.z }, id: Math.random() } })
+        useValley.getState().set({ focus: { name: sp.name, latin: sp.latin, note: FLOWER_NOTES[h.type] || 'A little flower, with a little thought just for you.', position: { x: h.x, y: h.y, z: h.z }, id: Math.random() } })
       } else leaveFocus()
     }
     const onKey = (e) => {
