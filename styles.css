@@ -42,6 +42,7 @@ canvas { display: block; touch-action: none; }
 .focus-card.on { opacity: 1; transform: none; }
 .focus-card strong { font: 500 italic 30px/1.05 var(--serif); }
 .focus-card em { font-style: italic; color: var(--soft); margin-bottom: 12px; }
+.flower-note { max-width: min(320px, 78vw); margin: 5px 0 12px; color: rgba(255,255,255,.92); font: 400 14px/1.55 var(--sans); }
 
 @media (max-width: 600px) {
   .pill span { display: none; }
