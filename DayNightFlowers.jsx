@@ -6,7 +6,6 @@ import { windUniforms, windGLSL } from '../shaders/wind'
 import { FOG } from '../world/Landscape'
 import { tod } from './tod'
 import ATLAS from './daynight-atlas.json'
-import { ARCS, arcCentre } from './Reel'
 
 // [atlas name, share, size range (m), lift above ground (m)]
 const KINDS = [
@@ -16,8 +15,8 @@ const KINDS = [
 ]
 
 /** real-looking flowers by day; as the sun goes down each one turns into its glowing night twin */
-const HERO = 18   // flowers in each bouquet the camera circles
-export default function DayNightFlowers({ count = 950 + HERO * 2, from = 0.165, to = 0.305 }) {
+// Scatter the day/night flowers along the walking path; no separate bouquet set pieces.
+export default function DayNightFlowers({ count = 950, from = 0.165, to = 0.305 }) {
   const tex = useLoader(THREE.TextureLoader, import.meta.env.BASE_URL + 'night/daynight-atlas.png')
   const mesh = useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace
@@ -34,17 +33,12 @@ export default function DayNightFlowers({ count = 950 + HERO * 2, from = 0.165, 
       let pick = R() * tot, k = 0
       while (pick > KINDS[k][1]) pick -= KINDS[k++][1]
       const [name, , [s0, s1], lift] = KINDS[k], at = ATLAS[name]
-      let x, z, big = 1
-      if (i < HERO * 2) {           // the bouquets the camera orbits: a tight, slightly larger cluster
-        const C = arcCentre(ARCS[i < HERO ? 0 : 1]), an = R() * Math.PI * 2, rr = Math.sqrt(R()) * 0.75
-        x = C.x + Math.cos(an) * rr; z = C.z + Math.sin(an) * rr; big = 1.2
-      } else {
-        const u = from + R() * (to - from)
-        PATH.getPointAt(u, a); PATH.getTangentAt(u, b)
-        const side = (R() < 0.5 ? -1 : 1) * (0.5 + Math.pow(R(), 1.8) * 6.5)
-        x = a.x - b.z * side + (R() - 0.5) * 0.5; z = a.z + b.x * side + (R() - 0.5) * 0.5
-      }
-      iPos.set([x, heightAt(x, z) + lift * (0.6 + R() * 0.8), z, (s0 + R() * (s1 - s0)) * big], i * 4)
+      const u = from + R() * (to - from)
+      PATH.getPointAt(u, a); PATH.getTangentAt(u, b)
+      const side = (R() < 0.5 ? -1 : 1) * (0.5 + Math.pow(R(), 1.8) * 6.5)
+      const x = a.x - b.z * side + (R() - 0.5) * 0.5
+      const z = a.z + b.x * side + (R() - 0.5) * 0.5
+      iPos.set([x, heightAt(x, z) + lift * (0.6 + R() * 0.8), z, s0 + R() * (s1 - s0)], i * 4)
       iA.set(rect(at.day), i * 4); iB.set(rect(at.night), i * 4)
       iK.set([at.aspect, R(), name === 'leaves' ? 0.6 : 1, R() < 0.5 ? -1 : 1], i * 4)
     }
