@@ -171,7 +171,7 @@ function Butterfly({ seed, home }) {
 
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: '#ffffff', emissiveIntensity: 0.45, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.6 }), [tex])
   return (
-    <group ref={root} scale={st.size * 1.15}>
+    <group ref={root} scale={st.size * 1.65}>
       <group ref={lw}><mesh geometry={wingGeo} material={mat} scale={[0.5, 1, 0.5]} castShadow /></group>
       <group ref={rw}><mesh geometry={wingGeo} material={mat} scale={[-0.5, 1, 0.5]} castShadow /></group>
       <mesh ref={body} rotation-x={Math.PI / 2}>
@@ -189,5 +189,5 @@ function Butterfly({ seed, home }) {
 }
 
 export default function Butterflies({ count = 22 }) {
-  return Array.from({ length: count }, (_, i) => <Butterfly key={i} seed={i + 1} home={0.12 + ((i + 0.5) / count) * 0.42} />)
+  return Array.from({ length: count }, (_, i) => <Butterfly key={i} seed={i + 1} home={0.08 + ((i + 0.5) / count) * 0.68} />)
 }
