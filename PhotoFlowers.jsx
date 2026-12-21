@@ -30,7 +30,7 @@ const COSMOS = ['cosmos_pink', 'cosmos_magenta', 'cosmos_white', 'cosmos_lavende
 // card height range (m) for full-plant sprites, tuned so their flower heads match the head sprites
 const PLANT_H = { poppy_peach: [0.75, 1.05], poppy_crimson: [0.44, 0.6], bud_peach: [0.42, 0.6], bud_scarlet: [0.55, 0.8], bud_cosmos: [0.62, 0.92] }
 
-const QUALITY = { low: { flowers: 9000, leaves: 5000 }, medium: { flowers: 16000, leaves: 9000 }, high: { flowers: 24000, leaves: 13000 } }
+const QUALITY = { low: { flowers: 5200, leaves: 2600 }, medium: { flowers: 8500, leaves: 4300 }, high: { flowers: 12500, leaves: 6500 } }
 
 const fogNear = FOG.near.toFixed(1), fogFar = FOG.far.toFixed(1)
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
@@ -163,9 +163,11 @@ const cardFrag = /* glsl */ `
   varying vec2 vUv; varying float vFog; varying float vShade; varying float vBack;
   void main() {
     vec4 t = texture2D(uMap, vUv);
-    if (t.a < 0.12) discard;
-    // crisp, anti-aliased cut-out edges (alpha-to-coverage with the composer's MSAA)
-    float a = clamp((t.a - 0.5) / max(fwidth(t.a), 1e-4) + 0.5, 0.0, 1.0);
+    // Reject the faint atlas fringe, then soften the real cut-out edge instead of
+    // leaving the hard, sticker-like white pixels visible on phone screens.
+    float edge = max(fwidth(t.a) * 1.35, 0.025);
+    float a = smoothstep(0.16 - edge, 0.16 + edge, t.a);
+    if (a < 0.015) discard;
     vec3 c = t.rgb * uLight * vShade;
     c += t.rgb * uGlow * vBack;  // light shining through petals and leaves toward the sun
     gl_FragColor = vec4(mix(c, uFog, vFog), a);
@@ -214,7 +216,7 @@ function cardMesh(cards, tex, uniforms) {
   const pos = new Float32Array(n * 3), rect = new Float32Array(n * 4), size = new Float32Array(n * 4), stem = new Float32Array(n * 4), misc = new Float32Array(n * 4)
   cards.forEach((c, i) => {
     const s = c.s
-    const h = c.h, w = c.w ?? (h * s.w) / s.h
+    const h = c.h * 0.82, w = (c.w ?? (c.h * s.w) / s.h) * 0.82
     pos.set([c.x, c.y - 0.01, c.z], i * 3)
     rect.set(rectOf(s), i * 4)
     size.set([w, h, s.ax, s.ay], i * 4)
