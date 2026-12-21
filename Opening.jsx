@@ -8,7 +8,6 @@ const STEP = 1050 // slower phrase rhythm; each line has time to land
 const HOLD = 1800 // let the final line breathe before the button appears
 
 export default function Opening() {
-  const set = useValley((s) => s.set)
   const [gone, setGone] = useState(() => useValley.getState().entered)
   const [i, setI] = useState(0)
   const [ready, setReady] = useState(false)
