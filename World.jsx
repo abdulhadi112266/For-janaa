@@ -102,8 +102,8 @@ export default function World({ quality = 'high' }) {
       {!location.search.includes('nob') && <Butterflies count={q.butterflies} />}
       {quality !== 'low' && <><Pollen /><DriftingPetals /><LightRays /></>}
       {REEL ? <><ReelDriver /><ReelCamera /></> : <CameraDirector />}
-      <DayNightFlowers />
-      <NightFlowers />
+      <DayNightFlowers quality={quality} />
+      <NightFlowers count={quality === 'low' ? 260 : quality === 'medium' ? 380 : 520} />
       <Fireflies count={quality === 'low' ? 260 : quality === 'medium' ? 700 : 1400} />
       {REEL && <FireflyHearts />}
       {FX && <EffectComposer multisampling={4}>
