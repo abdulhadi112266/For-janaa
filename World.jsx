@@ -4,7 +4,6 @@ import { useRef } from 'react'
 import { Terrain, Grass, SpriteFlowers, LeafSprites, SpriteScale, Sky, Clouds, SUN, FOG } from './world/Landscape'
 import { Pollen, DriftingPetals, LightRays } from './world/Atmosphere'
 import Flowers from './flowers/Flowers'
-import PhotoFlowers from './garden/PhotoFlowers'
 import Butterflies from './creatures/Butterflies'
 import Rabbits from './creatures/Rabbits'
 import CameraDirector from './camera/CameraDirector'
@@ -95,10 +94,10 @@ export default function World({ quality = 'high' }) {
       <Grass count={REEL ? Math.round(q.grass * 0.5) : q.grass} />
       {REEL && !location.search.includes('nog') && <RealGrass blades={quality === 'low' ? 18000 : quality === 'medium' ? 70000 : 200000} />}
       <LeafSprites count={q.leaves} />
-      <SpriteFlowers count={q.sprites} />
+      <SpriteFlowers count={Math.round(q.sprites * 0.32)} />
       {/* hand-built 3D species are now a supporting cast; the photo library leads */}
-      {!REEL && <Flowers density={q.flowers * 0.5} />}
-      <PhotoFlowers quality={quality} />
+      {/* Real, curved 3D flowers are the main flower system in both the cinematic and free-roam garden. */}
+      <Flowers density={q.flowers * (quality === 'low' ? 0.9 : 1.15)} />
       {!REEL && <Rabbits />}
       {!location.search.includes('nob') && <Butterflies count={q.butterflies} />}
       {quality !== 'low' && <><Pollen /><DriftingPetals /><LightRays /></>}
