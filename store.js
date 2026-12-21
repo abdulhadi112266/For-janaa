@@ -7,6 +7,7 @@ export const useValley = create((set) => ({
   focus: null,         // { name, latin, position } while exploring a flower
   sound: false,
   night: false,       // manual day/night toggle for the exploration garden
+  nightSequence: false, // fireflies form a heart and write a message before night settles
   entered: (() => { const q = new URLSearchParams(window.location.search); return q.has('reel') || q.has('p') })(), // opening page done
   set: (p) => set(p),
 }))
