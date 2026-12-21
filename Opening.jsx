@@ -4,8 +4,8 @@ import { useValley } from '../store'
 // PAGE 1: words flash by, a fraction of a second each, then the garden (page 2) opens.
 // Edit the words here. The last one stays on screen.
 const FLASHES = ['hey', 'you', 'yes, you', 'I made', 'something', 'tiny', 'for', 'someone', 'very', 'special', 'Jana']
-const STEP = 380 // ms per flash
-const HOLD = 1100 // ms the last word stays before the button appears
+const STEP = 1050 // slower phrase rhythm; each line has time to land
+const HOLD = 1800 // let the final line breathe before the button appears
 
 export default function Opening() {
   const set = useValley((s) => s.set)
