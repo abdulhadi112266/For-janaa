@@ -28,7 +28,7 @@ export default function Opening() {
     // ReelDriver hands the camera to walkaround mode when the 20-second reveal ends.
     window.setTimeout(() => {
       window.location.replace(`${window.location.pathname}?reel`)
-    }, 650)
+    }, 1450)
   }
 
   return (
