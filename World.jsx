@@ -80,7 +80,7 @@ const FX_PARAM = new URLSearchParams(window.location.search).get('fx')
 const FX = FX_PARAM === '1' || (FX_PARAM !== '0' && !window.matchMedia('(max-width: 760px), (pointer: coarse)').matches)
 
 export default function World({ quality = 'high' }) {
-  const q = QUALITY[quality] || QUALITY.high
+  // On phones, keep the high-detail flower atlas while capping the heaviest distant instancing.\n  const q = quality === 'high' && window.matchMedia('(pointer: coarse), (max-width: 760px)').matches\n    ? { ...QUALITY.high, grass: 90000, sprites: 210000, leaves: 140000, shadows: 1024, dof: false }\n    : (QUALITY[quality] || QUALITY.high)
   return (
     <>
       <Clock />
@@ -95,11 +95,11 @@ export default function World({ quality = 'high' }) {
       <Grass count={REEL ? Math.round(q.grass * 0.5) : q.grass} />
       {REEL && !location.search.includes('nog') && <RealGrass blades={quality === 'low' ? 18000 : quality === 'medium' ? 70000 : 200000} />}
       <LeafSprites count={q.leaves} />
-      <SpriteFlowers count={Math.round(q.sprites * 0.72)} />
+      <SpriteFlowers count={Math.round(q.sprites * 0.62)} />
       {/* The photo atlas gives the close garden its natural flower detail; 3D blooms add depth. */}
       {!REEL && <Flowers density={q.flowers * 0.5} />}
       <PhotoFlowers quality={quality} />
-      <Rabbits count={quality === 'low' ? 10 : quality === 'medium' ? 14 : 18} />
+      <Rabbits count={quality === 'low' ? 10 : quality === 'medium' ? 16 : 20} />
       {!location.search.includes('nob') && <Butterflies count={q.butterflies} />}
       {quality !== 'low' && <><Pollen /><DriftingPetals /><LightRays /></>}
       {REEL ? <><ReelDriver /><ReelCamera /></> : <CameraDirector />}
