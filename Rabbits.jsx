@@ -218,5 +218,5 @@ function Rabbit({ seed, t0 }) {
 export default function Rabbits({ count = 14 }) {
   // Keep rabbits close to the opening/cinematic route so they are actually seen,
   // while spreading them along the first stretch of the walkaround garden.
-  return Array.from({ length: count }, (_, i) => <Rabbit key={i} seed={i + 1} t0={0.12 + ((i + 0.5) / count) * 0.42} />)
+  return Array.from({ length: count }, (_, i) => <Rabbit key={i} seed={i + 1} t0={0.08 + ((i + 0.5) / count) * 0.68} />)
 }
