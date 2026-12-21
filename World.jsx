@@ -21,8 +21,9 @@ import { ReelDriver, ReelCamera, updateOverlay } from './night/Reel'
 import * as THREE from 'three'
 
 const QUALITY = {
-  low: { flowers: 0.45, grass: 60000, sprites: 160000, leaves: 90000, butterflies: 14, shadows: 1024, dof: false },
-  medium: { flowers: 0.7, grass: 100000, sprites: 260000, leaves: 160000, butterflies: 18, shadows: 2048, dof: false },
+  // Keep the full garden, but cap GPU-heavy instances on phones.
+  low: { flowers: 0.32, grass: 16000, sprites: 42000, leaves: 22000, butterflies: 6, shadows: 512, dof: false },
+  medium: { flowers: 0.65, grass: 65000, sprites: 150000, leaves: 85000, butterflies: 12, shadows: 1024, dof: false },
   high: { flowers: 1, grass: 140000, sprites: 380000, leaves: 240000, butterflies: 24, shadows: 2048, dof: true },
 }
 
@@ -58,7 +59,9 @@ function Sun({ mapSize }) {
   )
 }
 
-const FX = new URLSearchParams(window.location.search).get('fx') !== '0' // ?fx=0 turns off post effects (debugging)
+const FX_PARAM = new URLSearchParams(window.location.search).get('fx')
+// Post-processing is opt-in on phones; ?fx=1 forces it on for comparison.
+const FX = FX_PARAM === '1' || (FX_PARAM !== '0' && !window.matchMedia('(max-width: 760px), (pointer: coarse)').matches)
 
 export default function World({ quality = 'high' }) {
   const q = QUALITY[quality] || QUALITY.high
@@ -68,12 +71,12 @@ export default function World({ quality = 'high' }) {
       <SpriteScale />
       <fog attach="fog" args={[FOG.color, FOG.near, FOG.far]} />
       <hemisphereLight args={['#ffd9b4', '#4f6a2a', 1.05]} />
-      <Sun mapSize={q.shadows} />
+      <Sun mapSize={q.shadows} castShadow={quality !== 'low'} />
       <Sky />
       <Clouds />
       <Terrain />
       <Grass count={REEL ? Math.round(q.grass * 0.5) : q.grass} />
-      {REEL && !location.search.includes('nog') && <RealGrass />}
+      {REEL && !location.search.includes('nog') && <RealGrass blades={quality === 'low' ? 18000 : quality === 'medium' ? 70000 : 200000} />}
       <LeafSprites count={q.leaves} />
       <SpriteFlowers count={q.sprites} />
       {/* hand-built 3D species are now a supporting cast; the photo library leads */}
@@ -81,13 +84,11 @@ export default function World({ quality = 'high' }) {
       <PhotoFlowers quality={quality} />
       {!REEL && <Rabbits />}
       {!location.search.includes('nob') && <Butterflies count={q.butterflies} />}
-      <Pollen />
-      <DriftingPetals />
-      <LightRays />
+      {quality !== 'low' && <><Pollen /><DriftingPetals /><LightRays /></>}
       {REEL ? <><ReelDriver /><ReelCamera /></> : <CameraDirector />}
       {REEL && <DayNightFlowers />}
       <NightFlowers />
-      <Fireflies />
+      <Fireflies count={quality === 'low' ? 260 : quality === 'medium' ? 700 : 1400} />
       {REEL && <FireflyHearts />}
       {FX && <EffectComposer multisampling={4}>
         {q.dof ? <DepthOfField worldFocusDistance={4.5} worldFocusRange={9} bokehScale={2.2} /> : <></>}
