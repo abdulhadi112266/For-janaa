@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useValley } from '../store'
 import { setAmbience } from '../audio/ambience'
 
@@ -11,6 +12,7 @@ const Icon = {
 
 export default function Overlay() {
   const { started, scrolled, focus, sound, night, nightSequence, set } = useValley()
+  const [moreOpen, setMoreOpen] = useState(false)
   const toggleSound = () => { setAmbience(!sound); set({ sound: !sound }) }
   const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())
 
@@ -18,6 +20,11 @@ export default function Overlay() {
     <div className="ui">
       <header className="bar">
         <span className="brand">Where flowers dream<small>Step into a world that blooms with life</small></span>
+        <button className="more-to-go" onClick={() => setMoreOpen((v) => !v)} aria-expanded={moreOpen}>
+          <span className="more-sparkle" aria-hidden="true">✧</span>
+          There's more to go
+          <span className="more-arrow" aria-hidden="true">{moreOpen ? '−' : '+'}</span>
+        </button>
         <nav>
           <button className="pill" onClick={toggleSound} aria-pressed={sound} title="Nature sounds">
             {sound ? Icon.soundOn : Icon.soundOff}<span>{sound ? 'Sound on' : 'Sound off'}</span>
@@ -26,6 +33,14 @@ export default function Overlay() {
           <button className="pill icon" onClick={toggleFull} aria-label="Fullscreen" title="Fullscreen">{Icon.full}</button>
         </nav>
       </header>
+
+      {moreOpen && (
+        <div className="more-note" role="status">
+          <button className="more-close" onClick={() => setMoreOpen(false)} aria-label="Close">×</button>
+          <span className="more-note-kicker">A little further, Jana</span>
+          <p>The garden is only the beginning. There's a whole little universe waiting beyond it.</p>
+        </div>
+      )}
 
       <div className={`scroll-hint ${started && scrolled < 0.02 && !focus ? 'on' : ''}`}>
         <span className="track"><span className="dot" /></span>
