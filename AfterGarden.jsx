@@ -57,7 +57,7 @@ export default function AfterGarden({onClose}){
     <h2>A scrapbook of <em>Jana.</em></h2>
     <p className="after-section-lead">Seven little moments, kept here because they make me pause and smile.</p>
     <div className="after-photo-grid">{photos.map(([file,caption],i)=><button className={'after-photo after-photo-'+(i%5)} key={file} onClick={()=>setPhoto({file,caption})}>
-     {!photoErrors[file]&&<img src={'/assets/'+file} alt={'Jana memory '+(i+1)} loading="lazy" onError={()=>setPhotoErrors(v=>({...v,[file]:true}))}/>}
+     {!photoErrors[file]&&<img src={'./assets/'+file} alt={'Jana memory '+(i+1)} loading="lazy" onError={()=>setPhotoErrors(v=>({...v,[file]:true}))}/>}
      {photoErrors[file]&&<span className="after-photo-placeholder"><i>{['♡','✧','☾','✿','☆'][i%5]}</i><small>memory {String(i+1).padStart(2,'0')}</small></span>}
      <span className="after-photo-caption">{caption}</span>
     </button>)}</div>
@@ -93,6 +93,6 @@ export default function AfterGarden({onClose}){
    </section>
    <footer className="after-footer">A little universe, made with care · for Jana <span>✧ ♡ ✧</span></footer>
   </main>
-  {photo&&<div className="after-lightbox" onClick={()=>setPhoto(null)}><button onClick={()=>setPhoto(null)} aria-label="Close photo">×</button><img src={'/assets/'+photo.file} alt="Jana memory" onError={e=>{e.currentTarget.style.display='none'}}/><p>{photo.caption}</p></div>}
+  {photo&&<div className="after-lightbox" onClick={()=>setPhoto(null)}><button onClick={()=>setPhoto(null)} aria-label="Close photo">×</button><img src={'./assets/'+photo.file} alt="Jana memory" onError={e=>{e.currentTarget.style.display='none'}}/><p>{photo.caption}</p></div>}
  </div>
 }
