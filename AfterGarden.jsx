@@ -7,23 +7,20 @@ const letters = [
  {id:'smile',icon:'♡',title:'When you need a smile',hint:'An official Jana giggle investigation',body:"Madam Jana, this is an official notice. Your laugh has been reported missing from the atmosphere, and the situation is becoming serious. The investigation team has one suspect: you. Please provide one tiny giggle for scientific purposes. Also, I would like to submit evidence from that one call when you were getting sleepy and made that tiny 'phewwwww' sound. I still think about it and it makes me laugh. Case closed. 😭"}
 ]
 const photos=[
- ['jana-funny-01.jpg','POV: I opened my gallery for one second and got distracted by you again. 😭'],
- ['jana-funny-02.jpg','Two main characters: you, and my inability to stop smiling. 😂'],
- ['jana-funny-03.jpg','Ma’am, please explain how you manage to be this cute without trying.'],
- ['jana-smile-04.jpg','A smile I could never get tired of seeing. ♡'],
- ['jana-smile-05.jpg','How are you this effortlessly lovely?'],
- ['jana-smile-06.jpg','One of those pictures that makes an ordinary day brighter.'],
- ['jana-smile-07.jpg','My favourite view, even from miles away. ♡'],
- ['jana-smile-08.jpg','You have no idea how much happiness this face brings.'],
- ['jana-smile-09.jpg','If pretty had a favourite picture, I would need this whole gallery.'],
- ['jana-smile-10.jpg','Just Jana being Jana — and me being very fond of her.']
+ ['jana-01.webp','A little smile I wish I could keep in the stars. ♡'],
+ ['jana-02.webp','A picture that makes an ordinary day feel softer. ✨'],
+ ['jana-03.webp','Just you, being wonderfully and completely you.'],
+ ['jana-04.webp','A tiny memory worth keeping close. ♡'],
+ ['jana-05.webp','One of those pictures I never want to scroll past.'],
+ ['jana-06.webp','A little piece of your world, saved here. ✧'],
+ ['jana-07.webp','And one more reason this scrapbook had to exist. ♡']
 ]
 const quotes=[
  {quote:"I would break my own heart and use its pieces to fix yours. That's how far I would go for you.",note:"Because your difficult days matter to me too. I wish I could take a little of the weight off your shoulders and leave you with more reasons to feel safe, calm, and cared for."},
  {quote:"If I could put a star each time you crossed my mind. The cosmos would be jealous of the galaxy I'd made.",note:"You find your way into the smallest parts of my day — a quiet moment, a silly memory, a song, or something I cannot wait to tell you. Somehow, the sky never seems big enough."},
  {quote:"I hope the thread of your fate is tied to mine.",note:"Out of all the possible tomorrows, this is the little wish I keep close: that life keeps giving our paths reasons to meet, and that we keep choosing kindness and honesty along the way."}
 ]
-function Stars(){return <div className="after-stars" aria-hidden="true">{Array.from({length:26},(_,i)=><i key={i} style={{left:((i*43.7+7)%100)+'%',top:((i*29.1+3)%100)+'%',animationDelay:(-(i%7)*.65)+'s',opacity:.3+(i%4)*.12}} />)}</div>}
+function Stars(){return <div className="after-stars" aria-hidden="true">{Array.from({length:22},(_,i)=><i key={i} style={{left:((i*43.7+7)%100)+'%',top:((i*29.1+3)%100)+'%',opacity:.3+(i%4)*.12}} />)}<b className="after-shooting-star after-shooting-one"/><b className="after-shooting-star after-shooting-two"/><b className="after-shooting-star after-shooting-three"/></div>}
 export default function AfterGarden({onClose}){
  const [opened,setOpened]=useState('')
  const [photo,setPhoto]=useState(null)
@@ -58,13 +55,13 @@ export default function AfterGarden({onClose}){
    <section className="after-scrapbook">
     <div className="after-eyebrow">THE LITTLE MOMENTS I KEEP</div>
     <h2>A scrapbook of <em>Jana.</em></h2>
-    <p className="after-section-lead">Ten little spaces for the pictures that make me pause and smile.</p>
+    <p className="after-section-lead">Seven little moments, kept here because they make me pause and smile.</p>
     <div className="after-photo-grid">{photos.map(([file,caption],i)=><button className={'after-photo after-photo-'+(i%5)} key={file} onClick={()=>setPhoto({file,caption})}>
      {!photoErrors[file]&&<img src={'/assets/'+file} alt={'Jana memory '+(i+1)} loading="lazy" onError={()=>setPhotoErrors(v=>({...v,[file]:true}))}/>}
      {photoErrors[file]&&<span className="after-photo-placeholder"><i>{['♡','✧','☾','✿','☆'][i%5]}</i><small>memory {String(i+1).padStart(2,'0')}</small></span>}
      <span className="after-photo-caption">{caption}</span>
     </button>)}</div>
-    <p className="after-photo-note">The photo frames are ready, but Jana’s original image files still need to be added to the site’s assets folder.</p>
+    
    </section>
    <section className="after-letters">
     <div className="after-eyebrow">OPEN WHENEVER YOU NEED A LITTLE REMINDER</div>
