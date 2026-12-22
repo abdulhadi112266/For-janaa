@@ -339,3 +339,31 @@ canvas { display: block; touch-action: none; }
   .after-quote { padding:23px 20px; }
   .after-photo-grid { contain-intrinsic-size:auto 1150px; }
 }
+
+/* Final mobile polish: keep the universe light to scroll while preserving its magic. */
+.after-world { touch-action:pan-y; -webkit-overflow-scrolling:touch; }
+.after-stars { contain:strict; }
+.after-stars i { animation:afterTwinkle 4.8s ease-in-out infinite alternate; box-shadow:0 0 5px rgba(218,221,255,.55); }
+.after-shooting-star { position:absolute; display:block; width:112px; height:1.5px; border-radius:2px; opacity:0; pointer-events:none; background:linear-gradient(90deg,transparent,rgba(214,222,255,.55),#fff); transform:rotate(-32deg); transform-origin:right center; animation:afterShoot 8.8s ease-in-out infinite; }
+.after-shooting-one { top:16%; left:83%; animation-delay:1.4s; }
+.after-shooting-two { top:43%; left:72%; width:82px; animation-delay:4.7s; animation-duration:10.2s; }
+.after-shooting-three { top:67%; left:91%; width:96px; animation-delay:7.1s; animation-duration:11.5s; }
+@keyframes afterShoot { 0%,76% { opacity:0; transform:translate3d(0,0,0) rotate(-32deg); } 78% { opacity:.9; } 86% { opacity:0; transform:translate3d(-190px,118px,0) rotate(-32deg); } 100% { opacity:0; } }
+.after-content section:not(.after-hero) { content-visibility:auto; contain-intrinsic-size:720px; }
+.after-quote-grid { display:flex; flex-direction:column; gap:26px; max-width:760px; }
+.after-quote { min-height:0; width:100%; padding:clamp(24px,4vw,38px); }
+.after-quote-main { font-size:clamp(23px,3vw,30px)!important; line-height:1.35!important; }
+.after-quote-note { margin:0!important; padding-top:18px; border-top:1px solid rgba(215,199,240,.16); font:400 13px/1.9 var(--sans)!important; font-style:normal!important; color:#d1c9df!important; }
+.after-photo-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.after-photo { transform:none; box-shadow:0 7px 18px rgba(0,0,0,.14); }
+.after-photo:hover { transform:translateY(-2px); }
+.after-photo img { height:190px; object-fit:cover; }
+.after-photo-note { display:none; }
+@media(max-width:700px) {
+ .after-photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ .after-photo img { height:210px; }
+ .after-quote-grid { gap:18px; }
+ .after-quote { padding:23px 20px; }
+ .after-shooting-star { width:76px; }
+}
+@media(prefers-reduced-motion:reduce) { .after-shooting-star,.after-stars i { animation:none!important; } }
