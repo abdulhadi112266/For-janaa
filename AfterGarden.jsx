@@ -19,11 +19,11 @@ const photos=[
  ['jana-smile-10.jpg','Just Jana being Jana — and me being very fond of her.']
 ]
 const quotes=[
- "I would break my own heart and use its pieces to fix yours. That's how far I would go for you.",
- "If I could put a star each time you crossed my mind. The cosmos would be jealous of the galaxy I'd made.",
- "I hope the thread of your fate is tied to mine."
+ {quote:"I would break my own heart and use its pieces to fix yours. That's how far I would go for you.",note:"Because your difficult days matter to me too. I wish I could take a little of the weight off your shoulders and leave you with more reasons to feel safe, calm, and cared for."},
+ {quote:"If I could put a star each time you crossed my mind. The cosmos would be jealous of the galaxy I'd made.",note:"You find your way into the smallest parts of my day — a quiet moment, a silly memory, a song, or something I cannot wait to tell you. Somehow, the sky never seems big enough."},
+ {quote:"I hope the thread of your fate is tied to mine.",note:"Out of all the possible tomorrows, this is the little wish I keep close: that life keeps giving our paths reasons to meet, and that we keep choosing kindness and honesty along the way."}
 ]
-function Stars(){return <div className="after-stars" aria-hidden="true">{Array.from({length:74},(_,i)=><i key={i} style={{left:((i*43.7+7)%100)+'%',top:((i*29.1+3)%100)+'%',animationDelay:(-(i%11)*.65)+'s',opacity:.28+(i%5)*.13}} />)}</div>}
+function Stars(){return <div className="after-stars" aria-hidden="true">{Array.from({length:26},(_,i)=><i key={i} style={{left:((i*43.7+7)%100)+'%',top:((i*29.1+3)%100)+'%',animationDelay:(-(i%7)*.65)+'s',opacity:.3+(i%4)*.12}} />)}</div>}
 export default function AfterGarden({onClose}){
  const [opened,setOpened]=useState('')
  const [photo,setPhoto]=useState(null)
@@ -53,7 +53,7 @@ export default function AfterGarden({onClose}){
    <section className="after-quotes">
     <div className="after-eyebrow">THINGS I WANTED THE STARS TO KEEP</div>
     <h2>Little words, <em>big skies.</em></h2>
-    <div className="after-quote-grid">{quotes.map((q,i)=><article className="after-quote" key={i}><span className="after-quote-star">{['✦','☄','✧'][i]}</span><p>“{q}”</p><small>— A thought for you · 0{i+1}</small></article>)}</div>
+    <div className="after-quote-grid">{quotes.map((item,i)=><article className="after-quote" key={i}><div className="after-quote-top"><span className="after-quote-star">{['✦','☄','✧'][i]}</span><small> A LITTLE THOUGHT · 0{i+1}</small></div><p className="after-quote-main">“{item.quote}”</p><div className="after-quote-rule"/><p className="after-quote-note">{item.note}</p></article>)}</div>
    </section>
    <section className="after-scrapbook">
     <div className="after-eyebrow">THE LITTLE MOMENTS I KEEP</div>
@@ -64,7 +64,7 @@ export default function AfterGarden({onClose}){
      {photoErrors[file]&&<span className="after-photo-placeholder"><i>{['♡','✧','☾','✿','☆'][i%5]}</i><small>memory {String(i+1).padStart(2,'0')}</small></span>}
      <span className="after-photo-caption">{caption}</span>
     </button>)}</div>
-    <p className="after-photo-note">Tap a memory to see it a little closer.</p>
+    <p className="after-photo-note">The photo frames are ready, but Jana’s original image files still need to be added to the site’s assets folder.</p>
    </section>
    <section className="after-letters">
     <div className="after-eyebrow">OPEN WHENEVER YOU NEED A LITTLE REMINDER</div>
