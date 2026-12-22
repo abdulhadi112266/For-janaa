@@ -195,7 +195,7 @@ canvas { display: block; touch-action: none; }
 
 
 /* ---------- Jana's universe: the chapter beyond the garden ---------- */
-.after-world{position:fixed;inset:0;z-index:80;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 8%,#282448 0%,#111326 42%,#090d1b 100%);color:#f7f2ff;text-shadow:none;font-family:var(--sans);scroll-behavior:smooth}
+.after-world{pointer-events:auto;position:fixed;inset:0;z-index:80;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 8%,#282448 0%,#111326 42%,#090d1b 100%);color:#f7f2ff;text-shadow:none;font-family:var(--sans);scroll-behavior:smooth}
 .after-world:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 42%,rgba(124,103,180,.12),transparent 38%),radial-gradient(ellipse at 88% 72%,rgba(92,126,170,.12),transparent 34%);z-index:0}
 .after-stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .after-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 8px 1px rgba(218,221,255,.7);animation:afterTwinkle 3.8s ease-in-out infinite alternate}
