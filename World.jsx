@@ -16,6 +16,7 @@ import Fireflies from './night/Fireflies'
 import NightFlowers from './night/NightFlowers'
 import FireflyHearts from './night/FireflyHearts'
 import NightReveal from './night/NightReveal'
+import SkyMagic from './night/SkyMagic'
 import DayNightFlowers from './night/DayNightFlowers'
 import RealGrass from './night/RealGrass'
 import { ReelDriver, ReelCamera, updateOverlay } from './night/Reel'
@@ -93,6 +94,7 @@ export default function World({ quality = 'high' }) {
       <hemisphereLight args={['#ffd9b4', '#4f6a2a', 1.05]} />
       <Sun mapSize={q.shadows} castShadow={quality !== 'low'} />
       <Sky />
+      <SkyMagic />
       <Clouds />
       <Terrain />
       <Grass count={REEL ? Math.round(q.grass * 0.5) : q.grass} />
