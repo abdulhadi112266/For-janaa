@@ -7,13 +7,13 @@ const letters = [
  {id:'smile',icon:'♡',title:'When you need a smile',hint:'An official Jana giggle investigation',body:"Madam Jana, this is an official notice. Your laugh has been reported missing from the atmosphere, and the situation is becoming serious. The investigation team has one suspect: you. Please provide one tiny giggle for scientific purposes. Also, I would like to submit evidence from that one call when you were getting sleepy and made that tiny 'phewwwww' sound. I still think about it and it makes me laugh. Case closed. 😭"}
 ]
 const photos=[
- ['jana-01.webp','A little smile I wish I could keep in the stars. ♡'],
- ['jana-02.webp','A picture that makes an ordinary day feel softer. ✨'],
- ['jana-03.webp','Just you, being wonderfully and completely you.'],
- ['jana-04.webp','A tiny memory worth keeping close. ♡'],
- ['jana-05.webp','One of those pictures I never want to scroll past.'],
- ['jana-06.webp','A little piece of your world, saved here. ✧'],
- ['jana-07.webp','And one more reason this scrapbook had to exist. ♡']
+ ['jana-1.webp','A little smile I wish I could keep in the stars. ♡'],
+ ['jana-2.webp','A picture that makes an ordinary day feel softer. ✨'],
+ ['jana-3.webp','Just you, being wonderfully and completely you.'],
+ ['jana-4.webp','A tiny memory worth keeping close. ♡'],
+ ['jana-5.webp','One of those pictures I never want to scroll past.'],
+ ['jana-6.webp','A little piece of your world, saved here. ✧'],
+ ['jana-7.webp','And one more reason this scrapbook had to exist. ♡']
 ]
 const quotes=[
  {quote:"I would break my own heart and use its pieces to fix yours. That's how far I would go for you.",note:"Because your difficult days matter to me too. I wish I could take a little of the weight off your shoulders and leave you with more reasons to feel safe, calm, and cared for."},
