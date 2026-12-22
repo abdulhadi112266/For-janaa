@@ -18,7 +18,9 @@ export default function SkyMagic() {
         const a = Math.PI * (0.08 + 0.84 * i / 64)
         points.push(new THREE.Vector3(Math.cos(a) * r, 13 + Math.sin(a) * r * 0.56 + band * 0.035, -34))
       }
-      arc.push({ points, color: colors[band] })
+      const geometry = new THREE.BufferGeometry().setFromPoints(points)
+      const material = new THREE.LineBasicMaterial({ color: colors[band], transparent: true, opacity: 0, depthWrite: false })
+      arc.push({ line: new THREE.Line(geometry, material) })
     }
     return arc
   }, [])
@@ -44,12 +46,7 @@ export default function SkyMagic() {
   return (
     <group>
       <group ref={rainbow}>
-        {data.map((d, i) => (
-          <line key={i}>
-            <bufferGeometry attach="geometry" setFromPoints={d.points} />
-            <lineBasicMaterial attach="material" color={d.color} transparent opacity={0} depthWrite={false} />
-          </line>
-        ))}
+        {data.map((d, i) => <primitive key={i} object={d.line} />)}
       </group>
       {starData.map((d, i) => (
         <mesh key={i} ref={(el) => { streaks.current[i] = el }} position={d.start}>
