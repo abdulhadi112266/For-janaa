@@ -26,7 +26,7 @@ jobs:
           mv_to src/creatures Bees.jsx Butterflies.jsx Rabbits.jsx
           mv_to src/flowers Flowers.jsx geometry.js layout.js
           mv_to src/garden PhotoFlowers.jsx
-          mv_to src/night CodeEditor.jsx DayNightFlowers.jsx Fireflies.jsx FireflyHearts.jsx NightReveal.jsx NightFlowers.jsx NightGrade.jsx RealGrass.jsx Reel.jsx daynight-atlas.json night-atlas.json tod.js
+          mv_to src/night CodeEditor.jsx DayNightFlowers.jsx Fireflies.jsx FireflyHearts.jsx NightReveal.jsx NightFlowers.jsx NightGrade.jsx RealGrass.jsx Reel.jsx SkyMagic.jsx daynight-atlas.json night-atlas.json tod.js
           mv_to src/shaders wind.js
           mv_to src/world Atmosphere.jsx Landscape.jsx Vegetation.jsx terrain.js
           mv_to public/garden atlas.webp
