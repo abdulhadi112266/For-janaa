@@ -154,9 +154,17 @@ export default function CameraDirector() {
     const onKey = (e) => {
       if (e.key === 'Escape') leaveFocus()
       if (s.intro < 0.98) return
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') { s.pT = Math.min(1, s.pT + 0.04); leaveFocus() }
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') { s.pT = Math.max(0, s.pT - 0.04); leaveFocus() }
-      s.lastInput = live.time
+      const key = e.key.toLowerCase()
+      const forward = key === 'w' || e.key === 'ArrowDown' || e.key === 'PageDown'
+      const backward = key === 's' || e.key === 'ArrowUp' || e.key === 'PageUp'
+      const turnLeft = key === 'a' || e.key === 'ArrowLeft'
+      const turnRight = key === 'd' || e.key === 'ArrowRight'
+      if (forward || backward || turnLeft || turnRight) e.preventDefault()
+      if (forward) { s.pT = Math.min(1, s.pT + 0.035); leaveFocus() }
+      if (backward) { s.pT = Math.max(0, s.pT - 0.035); leaveFocus() }
+      if (turnLeft) s.yawT += 0.12
+      if (turnRight) s.yawT -= 0.12
+      if (forward || backward || turnLeft || turnRight) s.lastInput = live.time
     }
     let touchY = null
     const onTouchStart = (e) => { touchY = e.touches[0].clientY }
