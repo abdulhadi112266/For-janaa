@@ -415,3 +415,11 @@ canvas { display: block; touch-action: none; }
 @media (prefers-reduced-motion: reduce) {
   .after-world * { animation: none !important; transition: none !important; }
 }
+
+
+/* Input hints adapt to the device used for the garden. */
+.mobile-controls { display: none; }
+@media (pointer: coarse), (max-width: 760px) {
+  .desktop-controls { display: none; }
+  .mobile-controls { display: inline; }
+}
