@@ -367,3 +367,51 @@ canvas { display: block; touch-action: none; }
  .after-shooting-star { width:76px; }
 }
 @media(prefers-reduced-motion:reduce) { .after-shooting-star,.after-stars i { animation:none!important; } }
+
+
+/* After Garden: lighter mobile rendering pass */
+.after-world {
+  scroll-behavior: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  background-attachment: scroll;
+}
+.after-stars {
+  contain: strict;
+  transform: translateZ(0);
+}
+.after-stars i {
+  animation: none !important;
+  box-shadow: 0 0 3px rgba(218,221,255,.45) !important;
+}
+.after-shooting-star {
+  will-change: transform, opacity;
+  filter: none !important;
+}
+.after-shooting-three { display: none !important; }
+.after-orbit, .after-down span,
+.dream-cloud, .dream-bunny, .dream-butterfly, .dream-smoke {
+  animation: none !important;
+}
+.after-memory-card, .dream-scene, .after-photo, .after-quote {
+  box-shadow: 0 5px 14px rgba(0,0,0,.12) !important;
+}
+.after-memory-card:before { filter: none !important; opacity: .45; }
+.dream-cloud, .dream-bunny { filter: none !important; }
+.after-exit, .after-lightbox {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.after-content section:not(.after-hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
+}
+@media (max-width: 700px) {
+  .after-stars i { display: none; }
+  .after-shooting-star { width: 64px !important; }
+  .after-photo-grid { gap: 10px !important; }
+  .after-photo img { height: 165px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .after-world * { animation: none !important; transition: none !important; }
+}
