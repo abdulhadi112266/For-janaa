@@ -48,7 +48,8 @@ export default function Overlay() {
 
       <div className={`scroll-hint ${started && scrolled < 0.02 && !focus ? 'on' : ''}`}>
         <span className="track"><span className="dot" /></span>
-        <span>Scroll to wander · tap a flower</span>
+        <span className="desktop-controls">WASD / arrows to wander · drag to look · click a flower</span>
+        <span className="mobile-controls">Swipe to wander · tap a flower</span>
       </div>
 
       <div className="journey" aria-hidden="true"><span style={{ transform: `scaleY(${scrolled})` }} /></div>
