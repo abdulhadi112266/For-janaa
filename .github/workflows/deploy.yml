@@ -20,7 +20,7 @@ jobs:
           mv_to() { d="$1"; shift; mkdir -p "$d"; for f in "$@"; do [ -f "$f" ] && mv "$f" "$d/"; done; true; }
           [ -f "atlas (1).webp" ] && mv "atlas (1).webp" atlas.webp || true
           mv_to src main.jsx App.jsx World.jsx store.js styles.css garden-atlas.json
-          mv_to src/ui Opening.jsx Overlay.jsx
+          mv_to src/ui Opening.jsx Overlay.jsx AfterGarden.jsx
           mv_to src/audio ambience.js
           mv_to src/camera CameraDirector.jsx
           mv_to src/creatures Bees.jsx Butterflies.jsx Rabbits.jsx
