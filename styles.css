@@ -127,3 +127,68 @@ canvas { display: block; touch-action: none; }
 @media (prefers-reduced-motion: reduce) {
   .opening-star,.shooting-star,.flash { animation:none !important; }
 }
+
+
+/* A quiet, always-visible invitation to the next chapter. */
+.more-to-go {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  top: clamp(12px, 2.2vw, 24px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 39px;
+  padding: 0 16px;
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 999px;
+  color: rgba(255,255,255,.96);
+  background: rgba(17,27,34,.22);
+  box-shadow: 0 4px 22px rgba(8,18,24,.10), inset 0 1px rgba(255,255,255,.12);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  font: 600 11px/1 var(--sans);
+  letter-spacing: .055em;
+  cursor: pointer;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0,0,0,.3);
+  transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.more-to-go:hover { background: rgba(30,42,49,.38); border-color: rgba(255,255,255,.65); transform: translateX(-50%) translateY(-1px); }
+.more-to-go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.more-sparkle { font-size: 17px; line-height: 0; color: #f5e7c9; }
+.more-arrow { opacity: .72; font-size: 15px; font-weight: 400; }
+.more-note {
+  pointer-events: auto;
+  position: absolute;
+  z-index: 5;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(340px, calc(100vw - 36px));
+  padding: 18px 22px 17px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 17px;
+  color: #fff;
+  text-align: center;
+  background: rgba(15,24,32,.48);
+  box-shadow: 0 12px 38px rgba(0,0,0,.16);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  animation: moreNoteIn .28s ease both;
+}
+.more-note-kicker { color: #f4dfbd; font: 500 italic 20px/1.2 var(--serif); }
+.more-note p { margin: 8px 0 0; font: 400 12px/1.65 var(--sans); color: rgba(255,255,255,.9); }
+.more-close { position:absolute; right:8px; top:6px; border:0; background:transparent; color:#fff; font-size:20px; cursor:pointer; opacity:.8; }
+@keyframes moreNoteIn { from { opacity:0; transform:translate(-50%,-6px); } to { opacity:1; transform:translate(-50%,0); } }
+@media (max-width: 600px) {
+  .more-to-go { top: 68px; left: 50%; min-height: 34px; padding: 0 13px; font-size: 10px; }
+  .more-note { top: 112px; }
+  .bar { align-items: flex-start; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .more-to-go { top: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .more-note { animation: none; } }
