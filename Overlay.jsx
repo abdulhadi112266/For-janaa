@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useValley } from '../store'
 import { setAmbience } from '../audio/ambience'
+import AfterGarden from './AfterGarden'
 
 const Icon = {
   soundOn: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" /></svg>,
@@ -13,6 +14,7 @@ const Icon = {
 export default function Overlay() {
   const { started, scrolled, focus, sound, night, nightSequence, set } = useValley()
   const [moreOpen, setMoreOpen] = useState(false)
+  const [journeyOpen, setJourneyOpen] = useState(false)
   const toggleSound = () => { setAmbience(!sound); set({ sound: !sound }) }
   const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())
 
@@ -20,7 +22,7 @@ export default function Overlay() {
     <div className="ui">
       <header className="bar">
         <span className="brand">Where flowers dream<small>Step into a world that blooms with life</small></span>
-        <button className="more-to-go" onClick={() => setMoreOpen((v) => !v)} aria-expanded={moreOpen}>
+        <button className="more-to-go" onClick={() => { setMoreOpen(false); setJourneyOpen(true) }} aria-expanded={journeyOpen}>
           <span className="more-sparkle" aria-hidden="true">✧</span>
           There's more to go
           <span className="more-arrow" aria-hidden="true">{moreOpen ? '−' : '+'}</span>
@@ -33,6 +35,8 @@ export default function Overlay() {
           <button className="pill icon" onClick={toggleFull} aria-label="Fullscreen" title="Fullscreen">{Icon.full}</button>
         </nav>
       </header>
+
+      {journeyOpen && <AfterGarden onClose={() => setJourneyOpen(false)} />}
 
       {moreOpen && (
         <div className="more-note" role="status">
