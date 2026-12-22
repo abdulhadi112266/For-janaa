@@ -303,3 +303,39 @@ canvas { display: block; touch-action: none; }
  .after-final-note{padding:27px 20px;margin-top:35px}
 }
 @media(prefers-reduced-motion:reduce){.after-world *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Performance pass for the long-form universe on mid-range phones. */
+.after-world { scroll-behavior:auto; -webkit-overflow-scrolling:touch; }
+.after-world:before { position:absolute; }
+.after-stars i { animation:none; box-shadow:0 0 4px rgba(218,221,255,.5); }
+.after-content section:not(.after-hero) {
+  content-visibility:auto;
+  contain-intrinsic-size:auto 720px;
+}
+.after-quote-grid { grid-template-columns:1fr; gap:28px; max-width:760px; margin:0 auto; }
+.after-quote {
+  min-height:0; padding:clamp(24px,4vw,38px);
+  background:rgba(55,53,82,.48);
+  box-shadow:0 8px 22px rgba(0,0,0,.12);
+}
+.after-quote-top { display:flex; align-items:center; gap:14px; }
+.after-quote-top small { color:#b9aecb; font:600 8px var(--sans); letter-spacing:.16em; }
+.after-quote-main { font:italic 500 clamp(25px,4vw,34px)/1.25 var(--serif); color:#f6efff; margin:20px 0 17px; }
+.after-quote-rule { width:52px; height:1px; background:rgba(222,196,239,.5); }
+.after-quote-note { max-width:610px; font:400 12px/1.9 var(--sans); color:#d2c9df; margin:16px 0 0; }
+.after-photo-grid { content-visibility:auto; contain-intrinsic-size:auto 900px; }
+.after-photo { box-shadow:0 5px 12px rgba(0,0,0,.14); transition:background .2s ease; }
+.after-photo:hover { transform:none; }
+.after-memory-card { box-shadow:0 8px 24px rgba(0,0,0,.12); }
+.after-orbit { animation:none; }
+.dream-cloud,.dream-bunny,.dream-butterfly,.dream-smoke,.after-down span { animation:none; }
+.dream-scene { box-shadow:0 10px 28px rgba(0,0,0,.18); }
+.after-exit { backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(15,18,36,.9); }
+.after-lightbox { backdrop-filter:none; }
+@media(max-width:700px) {
+  .after-content section:not(.after-hero) { contain-intrinsic-size:auto 620px; }
+  .after-quote-grid { gap:20px; }
+  .after-quote { padding:23px 20px; }
+  .after-photo-grid { contain-intrinsic-size:auto 1150px; }
+}
