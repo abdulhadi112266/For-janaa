@@ -1,11 +1,28 @@
 import { useEffect, useState } from 'react'
 import { useValley } from '../store'
 
-// PAGE 1: words flash by, a fraction of a second each, then the garden (page 2) opens.
-// Edit the words here. The last one stays on screen.
-const FLASHES = ['hey', 'you', 'yes, you', 'I made', 'something', 'tiny', 'for', 'someone', 'very', 'special', 'Jana']
-const STEP = 1050 // slower phrase rhythm; each line has time to land
-const HOLD = 1800 // let the final line breathe before the button appears
+// A calm, deliberate rhythm: each phrase has time to land before the next.
+const FLASHES = [
+  'my beloved',
+  'my heart',
+  'my person',
+  'my destiny',
+  'my sunshine',
+  'my reason',
+  'my universe',
+  'my forever',
+  'I made something for you',
+]
+const STEP = 2050
+const HOLD = 2600
+
+const STARS = Array.from({ length: 58 }, (_, i) => ({
+  left: (i * 37.7 + 11) % 100,
+  top: (i * 19.3 + 7) % 100,
+  delay: (i % 13) * -0.7,
+  duration: 2.4 + (i % 5) * 0.7,
+  size: i % 9 === 0 ? 2.5 : i % 4 === 0 ? 1.8 : 1.2,
+}))
 
 export default function Opening() {
   const [gone, setGone] = useState(() => useValley.getState().entered)
@@ -16,16 +33,14 @@ export default function Opening() {
 
   useEffect(() => {
     if (gone) return
-    const t = setTimeout(() => (i < last ? setI(i + 1) : setReady(true)), i < last ? STEP : HOLD)
-    return () => clearTimeout(t)
+    const t = window.setTimeout(() => (i < last ? setI(i + 1) : setReady(true)), i < last ? STEP : HOLD)
+    return () => window.clearTimeout(t)
   }, [i, gone, last])
 
   if (gone) return null
   const enter = () => {
-    if (leaving) return
+    if (leaving || !ready) return
     setLeaving(true)
-    // The opening button starts the complete cinematic, not free exploration.
-    // ReelDriver hands the camera to walkaround mode when the 20-second reveal ends.
     window.setTimeout(() => {
       window.location.replace(`${window.location.pathname}?reel`)
     }, 1450)
@@ -33,11 +48,23 @@ export default function Opening() {
 
   return (
     <div className={`opening ${leaving ? 'out' : ''}`}>
+      <div className="opening-sky" aria-hidden="true">
+        {STARS.map((star, n) => (
+          <i key={n} className="opening-star" style={{
+            left: `${star.left}%`, top: `${star.top}%`,
+            width: star.size, height: star.size,
+            animationDelay: `${star.delay}s`, animationDuration: `${star.duration}s`,
+          }} />
+        ))}
+        <i className="shooting-star shooting-star-one" />
+        <i className="shooting-star shooting-star-two" />
+        <i className="shooting-star shooting-star-three" />
+      </div>
       <div className="opening-stage">
         <span key={i} className={`flash ${i === last ? 'final' : ''}`}>{FLASHES[i]}</span>
       </div>
       <button className={`opening-btn ${ready ? 'on' : ''}`} onClick={enter} disabled={!ready}>
-        Enter her garden
+        Your Garden
       </button>
     </div>
   )
